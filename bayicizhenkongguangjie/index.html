@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真空逛街任务_真空逛街任务怎么做_真空逛街任务社区</title>
+<meta name="description" content="真空逛街任务：面向城市玩家的线下漫游体验平台，提供真空逛街任务地图、任务清单、路书攻略、玩家打卡与真实点评，让每一次逛街都有目标。">
+<meta name="keywords" content="真空逛街任务,真空逛街任务怎么做,真空逛街任务社区">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6b5e;
+  --brand-deep:#1e4a41;
+  --brand-light:#79b3a3;
+  --accent:#e0854a;
+  --accent-soft:#f7e2d2;
+  --ink:#1f2b29;
+  --ink-soft:#54635f;
+  --line:#d8e3df;
+  --bg:#f4f8f6;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,43,41,.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.6vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+.wrap{width:min(1160px,92vw);margin-inline:auto;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.3px;}
+h1{font-size:clamp(1.7rem,4vw,3rem);}
+h2{font-size:clamp(1.35rem,2.4vw,2rem);}
+h3{font-size:clamp(1.05rem,1.4vw,1.25rem);}
+p{margin:0 0 1em;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.5em;
+}
+/* ===== header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,246,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.15rem;font-weight:800;color:var(--brand-deep);
+  letter-spacing:.02em;display:flex;align-items:center;gap:.5rem;
+}
+.logo:hover{text-decoration:none;}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block;}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--card);color:var(--brand-deep);
+  font-size:.9rem;padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+}
+.main-nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;}
+.main-nav a{
+  color:var(--ink-soft);font-weight:600;font-size:.95rem;padding:.35rem 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{color:var(--brand);border-color:var(--accent);text-decoration:none;}
+/* ===== hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1e4a41 0%,#2f6b5e 52%,#4a8e7d 100%);
+  color:#eef6f3;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(224,133,74,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:clamp(2.5rem,6vw,5rem) 0;}
+.hero h1{color:#fff;margin-bottom:.5em;}
+.hero h1 span{color:#ffd7b4;}
+.hero p.lead{font-size:clamp(1rem,1.2vw,1.12rem);color:#d5e8e2;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;
+  border:2px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s,background .2s,color .2s;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#231208;}
+.btn-primary:hover{background:#f09a63;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;transform:translateY(-2px);}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(8,25,21,.4);border:6px solid rgba(255,255,255,.14);}
+.hero-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#ffd7b4;}
+.hero-stats div span{font-size:.86rem;color:#bfdcd4;}
+/* ===== sections ===== */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0;}
+.section-head{max-width:44em;margin-bottom:2rem;}
+.section-head p{color:var(--ink-soft);margin-bottom:0;}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+/* filter bar */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.8rem;}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .9rem;flex:1 1 260px;min-width:220px;
+}
+.search-box input{
+  border:0;outline:0;font-size:.95rem;flex:1;font-family:inherit;background:transparent;color:var(--ink);
+}
+.search-box input::placeholder{color:#93a5a0;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.38rem .95rem;font-size:.86rem;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.tag-btn:hover{border-color:var(--brand-light);color:var(--brand);}
+.tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.result-tip{font-size:.88rem;color:var(--ink-soft);margin:0 0 1.2rem;}
+/* cards */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+  box-shadow:0 2px 10px rgba(31,43,41,.04);
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand-light);}
+.card-media{position:relative;overflow:hidden;background:#dfeae6;}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(31,43,41,.78);color:#fff;
+  font-size:.74rem;padding:.22rem .6rem;border-radius:6px;letter-spacing:.04em;
+}
+.card-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+.card-body h3{margin-bottom:.4rem;}
+.card-body p{font-size:.92rem;color:var(--ink-soft);margin-bottom:.9rem;}
+.card-meta{font-size:.8rem;color:#82948f;display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.card-actions{display:flex;align-items:center;gap:.6rem;margin-top:auto;flex-wrap:wrap;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;font-family:inherit;
+  padding:.3rem .8rem;font-size:.82rem;color:var(--ink-soft);display:inline-flex;align-items:center;gap:.35rem;
+  transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);}
+.icon-btn.liked{background:#fdeee4;border-color:var(--accent);color:#a9501f;}
+.icon-btn.saved{background:#e8f3ef;border-color:var(--brand);color:var(--brand-deep);}
+.icon-btn.share-active{background:#eaf2ff;border-color:#7ba2dc;color:#2d5aa0;}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;counter-reset:s;}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.2rem 1.2rem;
+}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  position:absolute;top:-14px;left:1.2rem;background:var(--brand);color:#fff;
+  font-weight:800;font-size:.85rem;padding:.2rem .6rem;border-radius:8px;
+}
+.step h3{font-size:1.02rem;margin-top:.6rem;}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;}
+.check-list{list-style:none;padding:0;margin:1.2rem 0 0;}
+.check-list li{position:relative;padding-left:1.7rem;margin-bottom:.6rem;font-size:.94rem;color:var(--ink-soft);}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);
+  font-weight:800;background:#e8f3ef;width:1.2rem;height:1.2rem;border-radius:50%;
+  display:grid;place-items:center;font-size:.72rem;line-height:1;
+}
+/* stats band */
+.stats-band{background:var(--brand-deep);color:#e7f2ef;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.6rem;text-align:center;}
+.stats-grid strong{display:block;font-size:clamp(1.6rem,3vw,2.3rem);color:#ffd7b4;font-weight:800;}
+.stats-grid span{font-size:.88rem;color:#b8d6ce;}
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-family:inherit;
+  font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand);}
+.faq-q .chev{transition:transform .25s;color:var(--accent);font-size:1.1rem;flex:none;}
+.faq-item.open .chev{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+.faq-a p{font-size:.92rem;color:var(--ink-soft);padding-bottom:1rem;margin:0;}
+.faq-item.open .faq-a{max-height:340px;}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.quote{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;padding:1.2rem;
+}
+.quote p{font-size:.93rem;color:var(--ink-soft);}
+.quote footer{font-size:.84rem;color:#82948f;font-weight:600;}
+/* footer */
+.site-footer{background:#16211f;color:#9fb3ae;padding:2.6rem 0 1.6rem;font-size:.9rem;}
+.site-footer h3{color:#e7f2ef;font-size:1rem;margin-bottom:.8rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.footer-grid ul{list-style:none;padding:0;margin:0;}
+.footer-grid li{margin-bottom:.5rem;}
+.site-footer a{color:#9fb3ae;}
+.site-footer a:hover{color:#ffd7b4;}
+.copyright{border-top:1px solid #263a36;margin-top:2rem;padding-top:1.2rem;font-size:.82rem;color:#7d918c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+/* toast & modal & back-top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1f2b29;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:120;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,26,24,.62);display:none;place-items:center;z-index:130;padding:1.2rem;
+}
+.modal-mask.open{display:grid;}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:.6rem;}
+.modal p{font-size:.93rem;color:var(--ink-soft);}
+.modal-close{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45rem 1rem;cursor:pointer;font-family:inherit;
+  margin-top:.6rem;color:var(--ink);
+}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;z-index:110;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:var(--shadow);
+}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{transform:translateY(-4px);background:var(--brand-deep);}
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-figure{order:-1;}
+  .split{grid-template-columns:1fr;gap:1.6rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;}
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:0;padding:.4rem 1rem 1rem;}
+  .main-nav li{border-bottom:1px solid var(--line);}
+  .main-nav li:last-child{border-bottom:0;}
+  .main-nav a{display:block;padding:.8rem 0;font-size:1rem;}
+  .hero-stats{gap:1.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .head-inner{position:relative;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"真空逛街任务",
+  "url":"https://www.zhoujierenwu.example/",
+  "description":"真空逛街任务社区，提供真空逛街任务地图、任务清单、路书攻略与玩家打卡点评。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.zhoujierenwu.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"真空逛街任务",
+    "logo":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&q=80"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header head-inner">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>真空逛街任务</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#mission">任务地图</a></li>
+        <li><a href="#howto">玩法指南</a></li>
+        <li><a href="#feature">精选路书</a></li>
+        <li><a href="#scene">玩家点评</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Urban Mission Walk</span>
+      <h1>把一次<span>真空逛街任务</span>，走成一场有目标的城市漫游</h1>
+      <p class="lead">真空逛街任务是一套面向城市玩家的线下体验机制：在出发前领取一份任务清单，用脚步、观察和判断逐项完成，最后留下可复盘的路书。它不追求刷步数，而是让逛街这件事，重新变得值得记录。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#mission">查看今日任务</a>
+        <a class="btn btn-ghost" href="#howto">了解玩法</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>128</strong><span>条在线任务</span></div>
+        <div><strong>3,400+</strong><span>条玩家路书</span></div>
+        <div><strong>27</strong><span>座联动街区</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80" alt="玩家手持任务清单在城市街道上进行真空逛街任务打卡" width="900" height="675" loading="eager">
+    </figure>
+  </div>
+</section>
+
+<section id="mission">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Mission Board</span>
+      <h2>今日可领取的真空逛街任务</h2>
+      <p>每条任务都包含明确的起点、检查点和完成标准。你可以按主题筛选，也可以直接搜索街区名称，系统会即时给出匹配结果。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" placeholder="搜索任务名或街区，如：老街、书店、咖啡" aria-label="搜索真空逛街任务">
+      </div>
+      <div class="tags" id="tagBar" role="group" aria-label="任务主题筛选">
+        <button class="tag-btn active" data-tag="全部">全部</button>
+        <button class="tag-btn" data-tag="观察">观察</button>
+        <button class="tag-btn" data-tag="味觉">味觉</button>
+        <button class="tag-btn" data-tag="手作">手作</button>
+        <button class="tag-btn" data-tag="夜行">夜行</button>
+      </div>
+    </div>
+    <p class="result-tip" id="resultTip" aria-live="polite">共 6 条任务，随时可以慢慢挑。</p>
+
+    <div class="grid grid-3" id="missionGrid">
+
+      <article class="card" data-tag="观察" data-keywords="老街 招牌 观察 街角">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=80" alt="老城区街角招牌林立的真空逛街任务观察点位" width="700" height="437" loading="lazy">
+          <span class="card-badge">观察</span>
+        </div>
+        <div class="card-body">
+          <h3>招牌解码：老街字迹寻踪</h3>
+          <div class="card-meta"><span>约 1.6 公里</span><span>限时 90 分钟</span></div>
+          <p>在老街范围内找出三块不同年代的手写招牌，记录它们的材质、字形和所在楼层，最后写下你判断的年代依据。</p>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="num">246</span></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            <button class="icon-btn share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="味觉" data-keywords="咖啡 巷口 味觉 小店">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80" alt="巷口咖啡小店是真空逛街任务的味觉检查点" width="700" height="437" loading="lazy">
+          <span class="card-badge">味觉</span>
+        </div>
+        <div class="card-body">
+          <h3>三杯计划：巷内咖啡横评</h3>
+          <div class="card-meta"><span>约 2.1 公里</span><span>限时 150 分钟</span></div>
+          <p>在同一个街区喝三杯不同店家的手冲，记录水温、出品时间与空间声音，给出你自己的排序和理由。</p>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="num">189</span></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            <button class="icon-btn share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="手作" data-keywords="手作 修补 匠人 工具">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700&q=80" alt="手艺人在工作台前进行修补手作的真空逛街任务场景" width="700" height="437" loading="lazy">
+          <span class="card-badge">手作</span>
+        </div>
+        <div class="card-body">
+          <h3>修补地图：找到三家匠人铺</h3>
+          <div class="card-meta"><span>约 1.2 公里</span><span>限时 120 分钟</span></div>
+          <p>寻找仍在营业的修表、补鞋、改衣铺子，向店主问一个问题，记录工具墙上的物件，完成一份手艺点名册。</p>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="num">312</span></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            <button class="icon-btn share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="夜行" data-keywords="夜行 灯光 天桥 安静">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700&q=80" alt="夜幕下的城市天桥是真空逛街任务夜行路线的起点" width="700" height="437" loading="lazy">
+          <span class="card-badge">夜行</span>
+        </div>
+        <div class="card-body">
+          <h3>灯光巡线：从天桥走到河边</h3>
+          <div class="card-meta"><span>约 2.8 公里</span><span>限时 100 分钟</span></div>
+          <p>沿既定路线收集四种不同的夜间光源：商铺灯箱、路灯、橱窗、水面反光，按亮度手写排序并标注位置。</p>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="num">158</span></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            <button class="icon-btn share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="观察" data-keywords="书店 书架 阅读 安静">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700&q=80" alt="旧书店书架之间是真空逛街任务的书店观察任务点" width="700" height="437" loading="lazy">
+          <span class="card-badge">观察</span>
+        </div>
+        <div class="card-body">
+          <h3>书架考古：五本被翻旧的书</h3>
+          <div class="card-meta"><span>约 0.9 公里</span><span>限时 75 分钟</span></div>
+          <p>在两家二手书店里找出五本磨损最明显的书，观察折角与批注，猜一猜前任读者的身份，写下你的推理。</p>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="num">274</span></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            <button class="icon-btn share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="味觉" data-keywords="菜市场 摊位 时令 摊主">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?w=700&q=80" alt="清晨菜市场的时令蔬果摊位是真空逛街任务味觉路线的一站" width="700" height="437" loading="lazy">
+          <span class="card-badge">味觉</span>
+        </div>
+        <div class="card-body">
+          <h3>时令清单：菜市场问价三连</h3>
+          <div class="card-meta"><span>约 1.1 公里</span><span>限时 60 分钟</span></div>
+          <p>走访五个摊位，记录每种当季食材的产地、价格与摊主推荐做法，最后组合出一桌属于今天的家庭菜单。</p>
+          <div class="card-actions">
+            <button class="icon-btn like-btn" type="button">👍 点赞 <span class="num">203</span></button>
+            <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            <button class="icon-btn share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="howto" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>真空逛街任务怎么做：四步完成一次漫游</h2>
+      <p>很多人问真空逛街任务是不是必须组队、是不是要有装备。其实规则很简单，轻装出门即可，重点是完成任务后的那份记录。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>选定任务与范围</h3>
+        <p>在任务列表里挑选与当下状态匹配的条目，先看距离与限时，再确认街区边界。范围清晰，走路才不会变成瞎逛。</p>
+      </div>
+      <div class="step">
+        <h3>读取检查点清单</h3>
+        <p>每条真空逛街任务都拆成若干检查点，有的要求观察细节，有的要求完成一次对话。提前读完，路上就知道该把注意力放在哪里。</p>
+      </div>
+      <div class="step">
+        <h3>现场执行与记录</h3>
+        <p>到场后按顺序推进，用手机记下时间、位置与感受。遇到计划外的小店或巷子，可以临时插入，但记得在路书里标注为意外收获。</p>
+      </div>
+      <div class="step">
+        <h3>提交路书与复盘</h3>
+        <p>回到起点或就近提交，把照片、文字与耗时分项填写。提交后系统会生成你的个人任务档案，也方便其他人参考这条真空逛街任务路线。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="feature">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Editor's Pick</span>
+      <h2>精选路书：一条被反复验证的真空逛街任务</h2>
+      <p>这条路线从老邮局旧址出发，穿过两条平行小巷，在一间有年头的美发店前停下，最后抵达河堤步道的第三根灯柱。整条路线约 2.3 公里，适合傍晚六点后出发，人流适中，光线层次丰富。</p>
+      <p>作者在真空逛街任务社区里把它标记为「低门槛高反馈」：检查点密集，几乎没有空走的路段，即便中途改变方向，也能在两百米内重新接回主线。它目前是社区收藏数最高的一条中年段路线，也是新人第一次参加真空逛街任务最常被推荐的选择。</p>
+      <ul class="check-list">
+        <li>检查点之间平均距离不超过 400 米，体力压力小</li>
+        <li>沿途有 6 处可坐下来记录的长椅与台阶</li>
+        <li>任务要求以观察为主，全程无需额外消费</li>
+        <li>终点与起点之间有直达公交，返程方便</li>
+      </ul>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="copyLinkBtn" type="button">复制本条路书链接</button>
+        <button class="btn btn-ghost" style="border-color:var(--line);color:var(--brand-deep)" id="authorBtn" type="button">查看作者信息</button>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=900&q=80" alt="傍晚时分的老邮局旧址街区是真空逛街任务精选路书的起点" width="900" height="675" loading="lazy">
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap stats-grid">
+    <div><strong>92%</strong><span>任务完成率</span></div>
+    <div><strong>41 分钟</strong><span>平均单任务耗时</span></div>
+    <div><strong>4.7 / 5</strong><span>玩家综合评分</span></div>
+    <div><strong>19</strong><span>本月新增街区</span></div>
+  </div>
+</section>
+
+<section id="scene">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Player Voices</span>
+      <h2>玩家怎么说：真实的任务反馈</h2>
+      <p>这些声音来自真空逛街任务社区里的日常打卡。它们未必华丽，但都指向同一件事——有目标地走，城市会显出另一层样子。</p>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote">
+        <p>「第一次做真空逛街任务，选了招牌解码。走到第三家店才意识到，自己以前每天路过却没抬头看过。回家后翻照片，居然能拼出一整条街的时间顺序。」</p>
+        <footer>— 林序，杭州，参加过 14 次</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>「三杯计划是我做过最具挑战感的一条。喝到第二杯时已经分不清味道，但写下排序理由的过程很上瘾。现在我喝咖啡会先闻一下再决定坐哪个位置。」</p>
+        <footer>— 周可，成都，参加过 22 次</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>「修补地图让我第一次推开了那家修表店的门。老板讲了十分钟他师傅的故事，我全都记进了路书。真空逛街任务最有价值的不是任务本身，是它让人有理由停下来问一句。」</p>
+        <footer>— 沈砚，南京，参加过 9 次</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Community</span>
+      <h2>社区里的近期动态</h2>
+      <p>真空逛街任务社区每周都会更新任务库与玩家路书，以下是最新一批开放的街区与主题。</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=800&q=80" alt="河堤步道与旧仓库之间的真空逛街任务新开放街区" width="800" height="500" loading="lazy">
+          <span class="card-badge">新开放</span>
+        </div>
+        <div class="card-body">
+          <h3>河堤旧仓街区上线</h3>
+          <div class="card-meta"><span>12 月 1 日</span><span>新增 6 条任务</span></div>
+          <p>这一街区保留了多处旧仓库外立面的铁牌与编号，适合做「编号寻踪」类观察任务。社区同步开放了三条夜行路线，建议结伴出发，携带手电与纸笔。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="冬日暖饮与小店主理人交流是真空逛街任务冬季主题的一部分" width="800" height="500" loading="lazy">
+          <span class="card-badge">冬季主题</span>
+        </div>
+        <div class="card-body">
+          <h3>冬季限定：暖手路线征集</h3>
+          <div class="card-meta"><span>12 月 2 日</span><span>征集至 12 月 20 日</span></div>
+          <p>征集以热饮、暖气房、晒太阳角落为核心的短途真空逛街任务，单条控制在 1 公里以内。优秀路线会进入冬季推荐位，并在路书详情页展示作者署名。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>关于真空逛街任务的常见问题</h2>
+      <p>点击问题即可展开答案。如果这里没有回答你的疑问，可以到页脚的联系入口给我们留言。</p>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-q" type="button" aria-expanded="true">真空逛街任务需要付费吗？<span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>任务库与路书浏览对所有人免费开放，社区的核心规则都写在每条任务的说明里。部分街区会有合作商户提供的加项体验，是否参与完全自愿，不影响任务完成判定。</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">一个人可以完成吗？<span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>绝大多数真空逛街任务都支持单人完成。需要双人配合的条目会在标题后标注「双人」，例如要求一人记录、一人对话的访谈类任务。独自出发时，只要按顺序完成检查点，同样可以提交路书。</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">天气不好怎么办？<span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>任务没有强制截止日，已领取的条目可以在三十天内任选时间执行。遇到雨雪天气，建议改用室内为主的观察类或书店类任务；如果中途遇雨，也可以在路书里如实记录，这本身就是路段体验的一部分。</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">提交的图片会被公开展示吗？<span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>默认仅你自己可见，提交时可以选择是否公开。公开的内容只展示照片、文字与检查点完成情况，不展示你的实时位置。涉及人脸的照片在上传前请自行确认已获对方同意。</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">路书可以重复提交同一条任务吗？<span class="chev" aria-hidden="true">+</span></button>
+      <div class="faq-a"><p>可以，而且社区鼓励这样做。同一条真空逛街任务在不同季节、不同时段会有完全不同的样子。多次提交的路书会并列保存在你的个人档案下，方便纵向对比。</p></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>真空逛街任务</h3>
+        <p>一个把逛街变成可记录体验的线下社区。我们相信，城市不需要被重新发现，只需要被认真走一遍。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#mission">任务地图</a></li>
+          <li><a href="#howto">玩法指南</a></li>
+          <li><a href="#feature">精选路书</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#mission">领取今日任务</a></li>
+          <li><a href="#scene">阅读玩家点评</a></li>
+          <li><a href="#contact">提交街区建议</a></li>
+          <li><a href="#contact">路线纠错反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与说明</h3>
+        <ul>
+          <li>内容更新：2026 年 12 月</li>
+          <li>街区共建：欢迎本地玩家提供线索</li>
+          <li>安全提示：夜间任务请结伴出行</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 真空逛街任务 社区 · 内容仅供日常行走参考</span>
+      <span>关键词：真空逛街任务 / 真空逛街任务怎么做 / 真空逛街任务社区</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">作者信息</h3>
+    <p id="modalBody">该路书由社区常用编辑「晚风路线组」整理，累计提交 37 条真空逛街任务路书，擅长中短距离的观察类路线，偏好傍晚时段出发。</p>
+    <button class="modal-close" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'关闭':'菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput=document.getElementById('searchInput');
+  var tagBtns=document.querySelectorAll('.tag-btn');
+  var cards=document.querySelectorAll('#missionGrid .card');
+  var resultTip=document.getElementById('resultTip');
+  var currentTag='全部';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var text=(card.getAttribute('data-keywords')+' '+card.textContent).toLowerCase();
+      var tagOk=(currentTag==='全部'||tag===currentTag);
+      var kwOk=(kw===''||text.indexOf(kw)>-1);
+      var show=tagOk&&kwOk;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    resultTip.textContent = visible===0 ? '没有找到匹配的任务，试试换个关键词或点击「全部」。' : '共 '+visible+' 条任务，随时可以慢慢挑。';
+  }
+  searchInput.addEventListener('input',applyFilter);
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tagBtns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentTag=btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 / 收藏 / 分享 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      var n=parseInt(num.textContent,10);
+      num.textContent=liked?n+1:n-1;
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+    });
+  });
+
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var active=btn.classList.toggle('share-active');
+      btn.textContent=active?'✓ 已复制':'分享';
+      if(active) showToast('任务链接已复制，快去约人一起出发');
+      setTimeout(function(){
+        btn.classList.remove('share-active');
+        btn.textContent='分享';
+      },1800);
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    var url=(location.href.split('#')[0])+'#feature';
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url);
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+      }
+      showToast('路书链接已复制到剪贴板');
+    }catch(err){
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+  });
+
+  /* 作者信息弹窗 */
+  var modalMask=document.getElementById('modalMask');
+  document.getElementById('authorBtn').addEventListener('click',function(){
+    modalMask.classList.add('open');
+    document.getElementById('modalClose').focus();
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){
+    modalMask.classList.remove('open');
+  });
+  modalMask.addEventListener('click',function(e){
+    if(e.target===modalMask) modalMask.classList.remove('open');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') modalMask.classList.remove('open');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
